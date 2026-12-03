@@ -9,10 +9,7 @@ If $`D=0`$, then $`\pi(G,D)=0`$ and there are no failing configurations. Assume 
 **Main theorem.** Delete the edges of the unique cycle to obtain trees $`T_1,\ldots,T_q`$ rooted at their respective cycle vertices $`r_1,\ldots,r_q`$. Each tree has a nonnegative integer $`w_i`$ computed from its demand. From $`w=(w_1,\ldots,w_q)`$, Section 4 constructs a finite set of upper bounds $`\mathcal H(w)`$ using only integer partitions into powers of two, vector addition, and coordinate comparisons. For $`k\ge0`$, Section 5 gives a tree recurrence for $`M_{r_i}(k)`$. Then
 
 ```math
-\boxed{\displaystyle
-\pi(G,D)=1+\max_{h\in\mathcal H(w)}
-\sum_{i=1}^{q}M_{r_i}(h_i).}
-\tag{1}
+\boxed{\displaystyle \pi(G,D)=1+\max_{h\in\mathcal H(w)} \sum_{i=1}^{q}M_{r_i}(h_i).} \tag{1}
 ```
 
 Every maximum failing configuration is obtained by choosing a maximizing $`h`$ and independently taking a maximizing configuration in each rooted tree at its indicated bound $`h_i`$. Section 5 specifies every such choice by recursive equalities. Every off-cycle vertex of degree at least two is empty in every maximum failure. Section 6 proves this support restriction and uses it to determine all extremizers for a triangle with an attached path. To decide a *given* configuration, Section 3 gives a second method using $`O(|V(G)|+q^2)`$ arithmetic operations, with operand lengths polynomial in the binary input size.
@@ -24,9 +21,7 @@ Adauto, Bardenova, Bidav and Hurlbert determine the number for an arbitrary pres
 For adjacent vertices $`u,v`$, let $`m_{uv}`$ count moves from $`u`$ to $`v`$. A configuration solves its target if and only if there are nonnegative integer counts satisfying
 
 ```math
-C(v)-D(v)+\sum_{u\sim v}m_{uv}-2\sum_{u\sim v}m_{vu}\ \ge0
-\qquad(v\in V(G)).
-\tag{2}
+C(v)-D(v)+\sum_{u\sim v}m_{uv}-2\sum_{u\sim v}m_{vu}\ \ge0 \qquad(v\in V(G)). \tag{2}
 ```
 
 A legal solution supplies the counts. Conversely, if their directed multigraph has a directed cycle, remove one copy of each arc of that cycle. Each affected vertex gains one unit of final surplus in (2). This also removes pairs of opposite moves when the cycle has length two. Repeat to obtain acyclic support. Process its vertices in topological order. All incoming pebbles have arrived when a vertex is processed, and (2) leaves at least its demand after paying for every prescribed outgoing move. This proves the equivalence and shows that solvability depends only on $`C-D`$. The integer move-count criterion also appears in Watson's Theorem 1. [The Complexity of Pebbling and Cover Pebbling](https://arxiv.org/abs/math/0503511)
@@ -34,8 +29,7 @@ A legal solution supplies the counts. Conversely, if their directed multigraph h
 For an oriented edge with signed multiplicity $`f`$, take $`f>0`$ in its stated direction. Its head receives a net contribution $`A(f)`$, and its tail pays a net cost $`B(f)`$, where
 
 ```math
-A(f)=\min(f,2f),\qquad B(f)=\max(f,2f).
-\tag{3}
+A(f)=\min(f,2f),\qquad B(f)=\max(f,2f). \tag{3}
 ```
 
 For example, $`f=-3`$ means that the head spends six pebbles and the tail receives three. Both functions are increasing. The largest integer $`f`$ for which $`B(f)\le z`$ is $`H(z)=\min(z,\lfloor z/2\rfloor)`$.
@@ -45,13 +39,7 @@ For example, $`f=-3`$ means that the head spends six pebbles and the tail receiv
 For a vertex $`v`$ of a rooted tree, write $`T_v`$ for its descendant subtree and let $`c`$ run over its children. Compute from the leaves upwards
 
 ```math
-b_v=C(v)-D(v)+\sum_c\phi(b_c),\qquad
-\phi(z)=
-\begin{cases}
-2z & z<0,\\
-\lfloor z/2\rfloor & z\ge0.
-\end{cases}
-\tag{4}
+b_v=C(v)-D(v)+\sum_c\phi(b_c),\qquad \phi(z)= \begin{cases} 2z & z\lt 0,\\ \lfloor z/2\rfloor & z\ge0. \end{cases} \tag{4}
 ```
 
 **Root supply and demand.** Grant $`z`$ additional pebbles to $`v`$ when $`z\ge0`$, and require $`-z`$ additional pebbles there when $`z<0`$. All demands of $`T_v`$, with this adjustment, can be met precisely when $`b_v+z\ge0`$.
@@ -63,10 +51,7 @@ Apply the same argument while fixing all signed moves on the cycle. At each $`r_
 For the maximum problem, express this signed balance as the difference of a nonnegative supply and a fixed demand. Put
 
 ```math
-w_v=D(v)+2\sum_c w_c
-    =\sum_{u\in T_v}2^{\mathrm{dist}(u,v)}D(u),
-\qquad y_v=b_v+w_v.
-\tag{5}
+w_v=D(v)+2\sum_c w_c =\sum_{u\in T_v}2^{\mathrm{dist}(u,v)}D(u), \qquad y_v=b_v+w_v. \tag{5}
 ```
 
 The empty subtree has $`b_v=-w_v`$. Monotonicity in $`C`$ gives $`y_v\ge0`$, and adding a pebble at $`v`$ increases $`y_v`$ by one. In particular, every nonnegative integer is attainable as $`y_v`$ by stacking that many at $`v`$ with its descendants empty. At a cycle vertex abbreviate $`w_i=w_{r_i}`$ and $`y_i=y_{r_i}`$. The compressed problem is ordinary pebbling on $`C_q`$ with configuration $`y`$ and target $`w`$. Indeed $`y_i-w_i=b_{r_i}`$, and (2) uses only this difference.
@@ -76,15 +61,13 @@ The empty subtree has $`b_v=-w_v`$. Monotonicity in $`C`$ gives $`y_v\ge0`$, and
 Label the cycle clockwise and take indices modulo $`q`$. Let $`f_i`$ be the signed clockwise move count from $`r_i`$ to $`r_{i+1}`$, with $`f_0=f_q`$. By (2) and (3), feasibility is equivalent to
 
 ```math
-s_i+A(f_{i-1})-B(f_i)\ge0\qquad(1\le i\le q).
-\tag{6}
+s_i+A(f_{i-1})-B(f_i)\ge0\qquad(1\le i\le q). \tag{6}
 ```
 
 Set $`S=\sum_i s_i`$, $`T_i(x)=H(s_i+A(x))`$, and $`F=T_q\circ\cdots\circ T_1`$. Then the cycle is feasible if and only if $`S\ge0`$ and
 
 ```math
-\max_{x\in[-S,S]\cap\mathbb Z}\big(F(x)-x\big)\ge0.
-\tag{7}
+\max_{x\in[-S,S]\cap\mathbb Z}\big(F(x)-x\big)\ge0. \tag{7}
 ```
 
 To see this, (6) is $`f_i\le T_i(f_{i-1})`$, and all $`T_i`$ are nondecreasing. Fix $`f_q=x`$ and compute $`Y_0(x)=x`$, $`Y_i(x)=T_i(Y_{i-1}(x))`$. These are successive maximal allowable flows. Necessity gives $`x\le Y_q(x)`$. Conversely, take $`f_i=Y_i(x)`$ for $`i<q`$ and retain $`f_q=x`$. The last inequality in (6) holds because $`x\le Y_q(x)`$, and the first vertex has used $`x`$ as its input from the beginning. Summing (6) gives $`S-\sum_i |f_i|\ge0`$, which bounds the search interval. If the returned nonzero moves all point the same way, subtract their common minimum multiplicity in that direction. This leaves an acyclic witness.
@@ -100,19 +83,13 @@ The inequality $`T_i(x)\ge t`$ is equivalent to $`s_i+A(x)\ge B(t)`$, hence to $
 For an input $`u`$ and output $`v=T_i(u)`$, the local rule on an interval is
 
 ```math
-\begin{array}{c|cc}
- & v<0 & v\ge0\\ \hline
-u<0 & 2u+s_i & u+\lfloor s_i/2\rfloor\\
-u\ge0 & u+s_i & \lfloor(u+s_i)/2\rfloor .
-\end{array}
+\begin{array}{c|cc} & v\lt 0 & v\ge0\\ \hline u\lt 0 & 2u+s_i & u+\lfloor s_i/2\rfloor\\ u\ge0 & u+s_i & \lfloor(u+s_i)/2\rfloor . \end{array}
 ```
 
 Every composition of these rules has the form
 
 ```math
-Y_i(x)=2^a\left\lfloor\frac{x+c}{2^b}\right\rfloor+d,
-\qquad a,b\ge0,\quad c,d\in\mathbb Z.
-\tag{8}
+Y_i(x)=2^a\left\lfloor\frac{x+c}{2^b}\right\rfloor+d, \qquad a,b\ge0,\quad c,d\in\mathbb Z. \tag{8}
 ```
 
 Initially $`a=b=c=d=0`$. Adding a constant changes $`d`$. Doubling and adding $`s`$ increments $`a`$ and changes $`d`$ to $`2d+s`$. Taking the floor after adding $`s`$ and halving decrements $`a`$ and replaces $`d`$ by $`\lfloor(d+s)/2\rfloor`$ if $`a>0`$. If $`a=0`$, the identity for nested integer floors instead replaces $`c`$ by $`c+2^b(d+s)`$, increments $`b`$, and sets $`d=0`$. This proves (8).
@@ -126,12 +103,7 @@ On a cell $`[L,U]`$, use (8) for $`F=Y_q`$. Between consecutive jump points $`x\
 For each target vertex $`r_i`$, delete one of its two incident cycle edges. The remaining graph is a path with $`r_i`$ as an endpoint. Denote the two possible paths by $`P_i^+`$ and $`P_i^-`$, and the distance from $`r_j`$ to $`r_i`$ in each by $`\ell_{ij}^{+}`$ and $`\ell_{ij}^{-}`$. Define two finite sets of vectors by the dyadic Kraft equalities
 
 ```math
-\mathcal E_i^\varepsilon=
-\left\{g\in\mathbb Z_{\ge0}^q\ \middle|\
-\sum_{j=1}^q 2^{-\ell_{ij}^\varepsilon}g_j=1\right\},
-\qquad \varepsilon\in\{+,-\},\qquad
-\mathcal E_i=\mathcal E_i^+\cup\mathcal E_i^-.
-\tag{9}
+\mathcal E_i^\varepsilon= \left\{g\in\mathbb Z_{\ge0}^q\ \middle|\ \sum_{j=1}^q 2^{-\ell_{ij}^\varepsilon}g_j=1\right\}, \qquad \varepsilon\in\{+,-\},\qquad \mathcal E_i=\mathcal E_i^+\cup\mathcal E_i^-. \tag{9}
 ```
 
 Multiplying through by $`2^{q-1}`$ makes (9) an ordinary integer partition equation with one coordinate for each path distance.
@@ -141,9 +113,7 @@ Multiplying through by $`2^{q-1}`$ makes (9) an ordinary integer partition equat
 **Simultaneous demands.** Let $`\mathcal G(w)`$ be the set of all sums obtained by selecting $`w_i`$ vectors from $`\mathcal E_i`$ for each $`i`$, allowing repetitions. A zero $`w_i`$ contributes the zero vector. This is a finite Minkowski sum. Then
 
 ```math
-y\text{ solves }w\quad\Longleftrightarrow\quad
-g\le y\text{ for some }g\in\mathcal G(w).
-\tag{10}
+y\text{ solves }w\quad\Longleftrightarrow\quad g\le y\text{ for some }g\in\mathcal G(w). \tag{10}
 ```
 
 For sufficiency, allocate pairwise disjoint groups of initial pebbles of the indicated sizes and run each group's one-target solution using just its own pebbles. For necessity, label all initial pebbles in a successful sequence and give each new pebble the two pebbles consumed in its creation as parents. Select exactly $`w_i`$ surviving terminal pebbles at $`r_i`$. Their initial ancestors form disjoint groups, since a pebble is consumed at most once. Within each group, its ancestral moves alone give a legal solution for that one target pebble. Apply (9) to each group and sum the resulting subvectors. The paths chosen by different groups may use different deleted edges.
@@ -151,10 +121,7 @@ For sufficiency, allocate pairwise disjoint groups of initial pebbles of the ind
 Since $`D\ne0`$ and the rooted trees partition the vertices, (5) makes $`w\ne0`$. For every $`g\in\mathcal G(w)`$, select one index $`\alpha(g)`$ such that $`g_{\alpha(g)}>0`$. Define the bounds associated with this selection by
 
 ```math
-h_j(\alpha)=\min_{\{g\mid\alpha(g)=j\}}(g_j-1),
-\qquad
-\mathcal H(w)=\{h(\alpha)\mid\alpha\text{ is such a selection}\}.
-\tag{11}
+h_j(\alpha)=\min_{\{g\mid\alpha(g)=j\}}(g_j-1), \qquad \mathcal H(w)=\{h(\alpha)\mid\alpha\text{ is such a selection}\}. \tag{11}
 ```
 
 All minima in (11) are nonempty. For each $`j`$, $`\mathcal G(w)`$ contains the pure stack $`p_je_j`$, where $`e_j`$ is the $`j`$-th coordinate unit vector and
@@ -168,9 +135,7 @@ Indeed, for each copy demanded at $`r_i`$, choose a path containing a shortest a
 Equation (10) now gives all failures as a union of finite integer boxes,
 
 ```math
-y\text{ fails }w\quad\Longleftrightarrow\quad
-y\le h\text{ for some }h\in\mathcal H(w).
-\tag{12}
+y\text{ fails }w\quad\Longleftrightarrow\quad y\le h\text{ for some }h\in\mathcal H(w). \tag{12}
 ```
 
 If $`y`$ fails, for each $`g`$ choose a coordinate where $`y_j<g_j`$. This gives (11). In the other direction, if $`y\le h(\alpha)`$, each $`g`$ exceeds $`y`$ at its selected coordinate. Repeated boxes and boxes contained in others may be removed.
@@ -180,33 +145,19 @@ If $`y`$ fails, for each $`g`$ choose a coordinate where $`y_j<g_j`$. This gives
 For each rooted descendant tree $`T_v`$, define
 
 ```math
-M_v(k)=\max\left\{\sum_{u\in T_v}C(u)\ \middle|\
-C\in\mathbb Z_{\ge0}^{T_v},\ y_v(C)\le k\right\},
-\qquad k\in\mathbb Z_{\ge0}.
-\tag{13}
+M_v(k)=\max\left\{\sum_{u\in T_v}C(u)\ \middle|\ C\in\mathbb Z_{\ge0}^{T_v},\ y_v(C)\le k\right\}, \qquad k\in\mathbb Z_{\ge0}. \tag{13}
 ```
 
 Equations (4) and (5) give
 
 ```math
-y_v=C(v)+\sum_c \psi_c(y_c),\qquad
-\psi_c(a)=
-\begin{cases}
-2a & 0\le a<w_c,\\
-2w_c+\lfloor(a-w_c)/2\rfloor & a\ge w_c .
-\end{cases}
-\tag{14}
+y_v=C(v)+\sum_c \psi_c(y_c),\qquad \psi_c(a)= \begin{cases} 2a & 0\le a\lt w_c,\\ 2w_c+\lfloor(a-w_c)/2\rfloor & a\ge w_c . \end{cases} \tag{14}
 ```
 
 The largest $`a\ge0`$ with $`\psi_c(a)\le t`$ is
 
 ```math
-I_c(t)=
-\begin{cases}
-\lfloor t/2\rfloor & 0\le t<2w_c,\\
-2t-3w_c+1 & t\ge2w_c .
-\end{cases}
-\tag{15}
+I_c(t)= \begin{cases} \lfloor t/2\rfloor & 0\le t\lt 2w_c,\\ 2t-3w_c+1 & t\ge2w_c . \end{cases} \tag{15}
 ```
 
 In particular $`I_c(0)=1`$ when $`w_c=0`$, accounting for one pebble at a child that can send none across its parent edge.
@@ -214,11 +165,7 @@ In particular $`I_c(0)=1`$ when $`w_c=0`$, accounting for one pebble at a child 
 At a leaf $`M_v(k)=k`$. At any other vertex the complete recurrence is
 
 ```math
-\boxed{\displaystyle
-M_v(k)=
-\max_{\substack{t_c\in\mathbb Z_{\ge0}\\\sum_c t_c\le k}}
-\left(k-\sum_c t_c+\sum_c M_c(I_c(t_c))\right).}
-\tag{16}
+\boxed{\displaystyle M_v(k)= \max_{\substack{t_c\in\mathbb Z_{\ge0}\\\sum_c t_c\le k}} \left(k-\sum_c t_c+\sum_c M_c(I_c(t_c))\right).} \tag{16}
 ```
 
 Given any tuple $`t_c`$ in (16), put $`k-\sum_c t_c`$ pebbles at $`v`$. In each $`T_c`$ choose any configuration attaining $`M_c(I_c(t_c))`$. Formula (15) bounds its contribution to (14) by $`t_c`$, so this placement has $`y_v\le k`$ and attains the indicated mass. Conversely, from any admissible placement take $`t_c=\psi_c(y_c)`$. Its root pile is at most $`k-\sum_c t_c`$, and its child masses are bounded by the corresponding terms in (16). This proves (16) and finiteness by induction.
@@ -240,8 +187,7 @@ Such counts exist. Temporarily give enough pebbles to $`u`$ to distribute the de
 Orient each bridge towards $`v`$. As in (4), the greatest contribution from $`H_u`$ to $`v`$ is $`\phi(z_u)`$. In detail, signed multiplicity $`f`$ is allowed precisely when $`B(f)\le z_u`$, and the maximum of $`A(f)`$ is $`A(H(z_u))`$. Consequently the configuration solves $`D`$ precisely when
 
 ```math
-L=C(v)-D(v)+\sum_{u\sim v}\phi(z_u)\ge0.
-\tag{17}
+L=C(v)-D(v)+\sum_{u\sim v}\phi(z_u)\ge0. \tag{17}
 ```
 
 If $`C`$ is a maximum failure, then $`L=-1`$, since adding one pebble at $`v`$ raises $`L`$ by one and must solve. Suppose $`p=C(v)>0`$. If some $`z_u\ge0`$, remove one initial pebble from $`v`$ and add two at $`u`$. This increases the total size by one and leaves $`L`$ unchanged, since $`\phi(z_u+2)=\phi(z_u)+1`$. It would give a larger failure.
@@ -255,8 +201,7 @@ p=D(v)+2\sum_{u'\sim v}(-z_{u'})-1\ge4m-1\ge3m .
 Replace all $`p`$ pebbles at $`v`$ by $`p+1`$ at $`u`$. The new component balance at $`u`$ is $`p+1-m\ge0`$, so the change in $`L`$ is
 
 ```math
--p+\left\lfloor\frac{p+1-m}{2}\right\rfloor+2m
-=\left\lfloor\frac{1-(p-3m)}{2}\right\rfloor\le0 .
+-p+\left\lfloor\frac{p+1-m}{2}\right\rfloor+2m =\left\lfloor\frac{1-(p-3m)}{2}\right\rfloor\le0 .
 ```
 
 This gives a larger failure as well. Both contradictions prove $`C(v)=0`$.
@@ -280,8 +225,7 @@ P=p+\lfloor A_0/2\rfloor+\lfloor B_0/2\rfloor .
 Moves directly from $`a,b`$ towards $`r`$ attain this number. No triangle move increases the expression, including a move across $`ab`$, which reduces the floor at its sending vertex by one and increases the other floor by at most one. Thus failure gives $`P\le2^h(t-l)-1`$, whence
 
 ```math
-|C|=2P+l-p+(A_0\bmod2)+(B_0\bmod2)
-\le2^{h+1}(t-l)+l-p\le2^{h+1}t .
+|C|=2P+l-p+(A_0\bmod2)+(B_0\bmod2) \le2^{h+1}(t-l)+l-p\le2^{h+1}t .
 ```
 
 Equality forces $`l=p=0`$ and both $`A_0,B_0`$ odd. Conversely any such pair with the stated sum gives $`P=2^ht-1`$, so it fails and attains the bound. There are $`2^ht`$ such configurations when the two triangle vertices are labeled.
@@ -291,12 +235,7 @@ Equality forces $`l=p=0`$ and both $`A_0,B_0`$ odd. Conversely any such pair wit
 There is also a scalar formula with a finite table depending only on $`G`$. There are a computable positive integer $`H_G`$ and nonnegative integers $`\kappa_{u,d}`$, indexed by $`u\in V(G)`$ and $`d\in\{0,\ldots,H_G\}^{V(G)}`$, such that for every nonzero demand $`D`$
 
 ```math
-\boxed{\displaystyle
-\pi(G,D)=\max_{u\in V(G)}
-\left(\sum_{v\in V(G)}2^{\mathrm{dist}_G(u,v)}D(v)
-       +\kappa_{u,D\wedge H_G}\right),}
-\qquad(D\wedge H_G)(v)=\min(D(v),H_G).
-\tag{18}
+\boxed{\displaystyle \pi(G,D)=\max_{u\in V(G)} \left(\sum_{v\in V(G)}2^{\mathrm{dist}_G(u,v)}D(v) +\kappa_{u,D\wedge H_G}\right),} \qquad(D\wedge H_G)(v)=\min(D(v),H_G). \tag{18}
 ```
 
 The supplement proves (18) for every fixed connected graph. It constructs an extremal configuration with a graph-dependent bound on all piles except a single distinguished pile. Marking the initial pebbles outside that pile bounds the number of terminal pebbles that can have a marked ancestor. Each remaining demand unit comes entirely from the distinguished pile and has its ordinary distance cost. The finite corrections in (18) result from computing the savings from the marked pebbles at bounded demands. The supplement also gives an explicit description of all equality cases and, for unicyclic graphs, a bound on the other piles depending only on cycle length and maximum attached-tree height. After the graph-dependent preprocessing, (18) takes polynomial time in the binary length of $`D`$. Preprocessing and the search in (1) can both grow substantially as the graph varies. [Distance formula and complete proof](appendices/lattice-extrema.md)

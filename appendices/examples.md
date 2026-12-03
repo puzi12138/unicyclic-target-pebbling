@@ -105,8 +105,7 @@ For $`p\ge a`$, write $`p=a+Lk+r`$ with $`0\le r<L`$. Let $`K=X+ke_0`$. The orig
 Since $`k\le K(0)`$ and $`L>1`$,
 
 ```math
-|C|=a+r+|K|+(L-1)k
-\le a+(L-1)+4b+(L-1)(4b-1)=Q .
+|C|=a+r+|K|+(L-1)k \le a+(L-1)+4b+(L-1)(4b-1)=Q .
 ```
 
 Equality requires $`r=L-1`$, $`|K|=4b`$, and $`k=K(0)=4b-1`$. It gives $`p=Q-1`$ and $`X=e_j`$ for some $`j\in\{1,2,3,4\}`$. For $`j=1`$ or $`2`$, reserve $`4(b-1)`$ pebbles at $`0`$ to deliver $`b-1`$ pebbles to $`2`$. The remaining $`3e_0+e_j`$ reaches $`2`$, using $`0\to1\to2`$ when $`j=1`$.
@@ -118,7 +117,7 @@ To extend this check to $`b`$, trace the ancestors of $`b`$ final pebbles at $`2
 Finally, if $`b\ge La`$ then $`F(La,b)=4b+2La`$ and
 
 ```math
-Q-F(La,b)=4(L-1)b-(2L-1)a\ge(4L^2-6L+1)a>0 .
+Q-F(La,b)=4(L-1)b-(2L-1)a\ge(4L^2-6L+1)a\gt 0 .
 ```
 
 Thus the leaf-empty range can win or tie only with $`La>b`$, when $`F(La,b)=P`$ and the bare-cycle maximum failure is unique. If $`b\ge La`$ then $`P\le F(La,b)<Q`$. This proves the formula and all three equality cases.

@@ -15,14 +15,7 @@
 对任一挂树内的点 $`v`$，令 $`T_v`$ 为它和全部后代组成的子树。只用 $`T_v`$ 的内边，要求 $`v`$ 以外各点终余额非负，让 $`v`$ 的账面终余额可以为负。记其最大值为 $`b_v`$。定义
 
 ```math
-\phi(s)=
-\begin{cases}
-2s,&s<0,\\
-\lfloor s/2\rfloor,&s\ge0.
-\end{cases}
-\qquad
-b_v=C(v)-D(v)+\sum_{u\ \text{为 }v\text{ 的子点}}\phi(b_u).
-\tag{1}
+\phi(s)= \begin{cases} 2s,&s\lt 0,\\ \lfloor s/2\rfloor,&s\ge0. \end{cases} \qquad b_v=C(v)-D(v)+\sum_{u\ \text{为 }v\text{ 的子点}}\phi(b_u). \tag{1}
 ```
 
 为证明等式，先消去父子边上方向相反的移动，每删一对，两个端点的余额都增加一。若子点 $`u`$ 的内部最大余额为 $`b_u\ge0`$，该支最多上交 $`\lfloor b_u/2\rfloor`$ 颗。若 $`b_u<0`$，该支至少要从父点收到 $`-b_u`$ 颗，耗费父点 $`-2b_u`$ 颗。子点取得内部最大值时，两种界都能达到。不同子树的内部次数及其桥边可以独立选择。由叶向根归纳，同时证明最大值存在、递推成立、每个上界可达。
@@ -32,9 +25,7 @@ b_v=C(v)-D(v)+\sum_{u\ \text{为 }v\text{ 的子点}}\phi(b_u).
 定义从空树出发、只在根加石时所需的颗数
 
 ```math
-w_v=\sum_{x\in T_v}2^{d(v,x)}D(x)=D(v)+2\sum_u w_u,\qquad
-y_v=b_v+w_v .
-\tag{2}
+w_v=\sum_{x\in T_v}2^{d(v,x)}D(x)=D(v)+2\sum_u w_u,\qquad y_v=b_v+w_v . \tag{2}
 ```
 
 空初态有 $`b_v=-w_v`$，且 $`b_v`$ 对各初始颗数单调，所以 $`y_v\ge0`$。只在 $`v`$ 放 $`t`$ 颗会给出 $`y_v=t`$，每个非负整数都可取。写 $`w_i=w_{r_i}`$、$`y_i=y_{r_i}`$。原初态成功当且仅当在裸环上，以 $`y=(y_i)`$ 为初态能够满足固定需求 $`w=(w_i)`$。这一步把原图的不同初态都放到了同一个环需求问题中。
@@ -44,23 +35,19 @@ y_v=b_v+w_v .
 按环的固定方向给边 $`r_ir_{i+1}`$ 赋有符号整数 $`f_i`$。正值表示顺向移动次数，负值表示反向次数。下标按 $`k`$ 取模。设 $`s_i=b_{r_i}`$，并置
 
 ```math
-A(q)=\min(q,2q),\qquad B(q)=\max(q,2q),\qquad
-H(u)=\min(u,\lfloor u/2\rfloor).
+A(q)=\min(q,2q),\qquad B(q)=\max(q,2q),\qquad H(u)=\min(u,\lfloor u/2\rfloor).
 ```
 
 在剔除同一边的反向移动对后，$`r_i`$ 处条件恰为 $`B(f_i)\le s_i+A(f_{i-1})`$。给定前一条边的值，后一条边最大可取
 
 ```math
-T_i(x)=H\big(s_i+A(x)\big).
-\tag{3}
+T_i(x)=H\big(s_i+A(x)\big). \tag{3}
 ```
 
 设 $`S=\sum_i s_i`$、$`F=T_{k-1}\circ\cdots\circ T_0`$。则
 
 ```math
-\boxed{\quad C\text{ 成功}\quad\Longleftrightarrow\quad
-S\ge0\ \text{且存在整数 }x\in[-S,S]\text{ 使 }F(x)\ge x.\quad}
-\tag{4}
+\boxed{\quad C\text{ 成功}\quad\Longleftrightarrow\quad S\ge0\ \text{且存在整数 }x\in[-S,S]\text{ 使 }F(x)\ge x.\quad} \tag{4}
 ```
 
 确实，环点的终余额之和为 $`S-\sum_i|f_i|`$，故解的任一边值都在所给区间内。从 $`x=f_{k-1}`$ 起，用单调映射 (3) 逐步取最大值，一圈后至少为 $`x`$。反过来，前 $`k-1`$ 条边依次取最大值，末边保留起点值 $`x`$。最后一个顶点的条件恰为 $`F(x)\ge x`$。这样生成的移动次数可用第 1 节的删圈法执行。
@@ -74,10 +61,7 @@ S\ge0\ \text{且存在整数 }x\in[-S,S]\text{ 使 }F(x)\ge x.\quad}
 固定环顶点 $`i`$。删除它的一条邻边，得到以 $`i`$ 为端点的长路径 $`P`$。对两种删除选择，取下列整数向量的并集
 
 ```math
-\mathcal A_i=
-\bigcup_P\left\{a\in\mathbb Z_{\ge0}^k:
-\sum_j2^{-d_P(j,i)}a_j=1\right\}.
-\tag{5}
+\mathcal A_i= \bigcup_P\left\{a\in\mathbb Z_{\ge0}^k: \sum_j2^{-d_P(j,i)}a_j=1\right\}. \tag{5}
 ```
 
 给定 $`y`$，它能在 $`i`$ 得到一颗，当且仅当逐坐标支配某个 $`a\in\mathcal A_i`$。先看充分性：在每条路径上从最远点向 $`i`$ 两两合并。等式乘以最大距离对应的二次幂，最低位的奇偶性保证最远点的颗数为偶数。逐层重复，恰好得到一颗。反过来，取已经删去有向圈的成功方案，把在 $`i`$ 保留的一颗石子沿移动逐步追溯到初始石子。每个新石子有两个不同的亲代。若这颗石子本就在 $`i`$，取单位向量即可。否则它的最后一个移动选定了 $`i`$ 的一条邻边；无有向圈保证祖先链在最后到达 $`i`$ 前不会经过 $`i`$。全部祖先移动都位于删去 $`i`$ 另一条邻边的路径上，且沿路径指向 $`i`$。因此每步保持 (5) 的权重，所有初始祖先的计数给出所需的 $`a`$。
@@ -85,8 +69,7 @@ S\ge0\ \text{且存在整数 }x\in[-S,S]\text{ 使 }F(x)\ge x.\quad}
 环需求 $`w`$ 的一组有限生成向量是
 
 ```math
-\mathcal G(w)=\sum_{i=0}^{k-1} w_i\mathcal A_i .
-\tag{6}
+\mathcal G(w)=\sum_{i=0}^{k-1} w_i\mathcal A_i . \tag{6}
 ```
 
 这里每个加号表示从相应集合各取一个向量求和；系数 $`w_i`$ 表示独立取 $`w_i`$ 次，取零次贡献零向量。初态 $`y`$ 成功当且仅当它支配 $`\mathcal G(w)`$ 中某一项。取出终态所要求的各颗石子，它们的初始祖先两两不相交，故 (5) 的必要性可对各颗分别相加。充分性由把相应石子分组、组与组独立执行得到。可删除被其他生成向量支配的冗余项。
@@ -94,8 +77,7 @@ S\ge0\ \text{且存在整数 }x\in[-S,S]\text{ 使 }F(x)\ge x.\quad}
 为每个 $`g\in\mathcal G(w)`$ 选择一个满足 $`g_j>0`$ 的坐标 $`j=j(g)`$，形成向量
 
 ```math
-h_j=\min_{g:\ j(g)=j}(g_j-1).
-\tag{7}
+h_j=\min_{g:\ j(g)=j}(g_j-1). \tag{7}
 ```
 
 记所有不同结果为 $`\mathcal H(w)`$，可进一步只保留其中逐坐标极大的向量。因 $`w\ne0`$，生成向量都非零。每个坐标 $`j`$ 上都存在只由 $`j`$ 供给全部需求的纯堆生成向量，所以 (7) 的每个最小值都有对象，即使先删去冗余项也一样。每个 $`h`$ 给出一整盒失败初态 $`0\le y\le h`$，因为每个 $`g`$ 至少有一个指定坐标超过 $`y`$。反过来，对任一失败初态 $`y`$，每个 $`g`$ 必有坐标 $`y_j<g_j`$，选择这些坐标就得到包含 $`y`$ 的盒。于是 (7) 覆盖且仅覆盖失败初态。
@@ -105,19 +87,13 @@ h_j=\min_{g:\ j(g)=j}(g_j-1).
 对树内顶点 $`v`$ 和整数 $`t\ge0`$，定义 $`M_v(t)`$ 为 $`y_v\le t`$ 时子树中最多的初始石子数。叶子满足 $`M_v(t)=t`$。由 (1)、(2)，子点 $`u`$ 的有效供给量为 $`z`$ 时，它在父点占用的预算是 $`L_u(z)=2w_u+\phi(z-w_u)`$，有 $`L_u(0)=0`$。若该支可用预算为 $`a`$，允许的最大 $`z`$ 等于
 
 ```math
-I_u(a)=
-\begin{cases}
-\lfloor a/2\rfloor,&a<2w_u,\\
-2a-3w_u+1,&a\ge2w_u .
-\end{cases}
+I_u(a)= \begin{cases} \lfloor a/2\rfloor,&a\lt 2w_u,\\ 2a-3w_u+1,&a\ge2w_u . \end{cases}
 ```
 
 因而
 
 ```math
-M_v(t)=\max_{\substack{a_u\in\mathbb Z_{\ge0}\\\sum_u a_u\le t}}
-\left(t-\sum_u a_u+\sum_u M_u(I_u(a_u))\right).
-\tag{8}
+M_v(t)=\max_{\substack{a_u\in\mathbb Z_{\ge0}\\\sum_u a_u\le t}} \left(t-\sum_u a_u+\sum_u M_u(I_u(a_u))\right). \tag{8}
 ```
 
 具体地，在 $`v`$ 放 $`t-\sum_u a_u`$ 颗，各子树独立选择预算 $`I_u(a_u)`$ 下的最优摆法，便达到括号内的值。反过来，从任一允许摆法取 $`a_u=L_u(y_u)`$，则根点颗数至多是剩余预算，子树颗数分别受相应 $`M_u`$ 约束。由此归纳证明 (8) 且其最大值有限。所有最优摆法都能用这个取等规则从叶子回构。根点多放一颗即令 $`y_v`$ 增一，故 $`M_v(t+1)\ge M_v(t)+1`$，每个最优摆法都用足允许的有效供给。
@@ -125,10 +101,7 @@ M_v(t)=\max_{\substack{a_u\in\mathbb Z_{\ge0}\\\sum_u a_u\le t}}
 **阈值和取等条件。**
 
 ```math
-\boxed{\displaystyle
-\pi(G,D)=1+\max_{h\in\mathcal H(w)}\sum_{i=0}^{k-1}M_{r_i}(h_i).
-}
-\tag{9}
+\boxed{\displaystyle \pi(G,D)=1+\max_{h\in\mathcal H(w)}\sum_{i=0}^{k-1}M_{r_i}(h_i). } \tag{9}
 ```
 
 选择任一达到 (9) 最大值的 $`h`$，在每棵 $`T_i`$ 上分别采用 (8) 的任一取等摆法。这些组合全都失败，并达到最大总数。任意最大失败摆法一定落在 (7) 的某个盒内；若有一棵树未取得盒允许的最大总数，仅替换该树即可得到更大的失败摆法，矛盾。因此该规则给出所有取等摆法。最后，成功性对增加石子单调，最大失败摆法删减石子可给出每个更小总数的失败摆法，故阈值恰为最大失败总数加一。
@@ -150,8 +123,7 @@ B=p-D(v)+\sum_{u\sim v}\phi(z_u).
 **三角形接路径。** 将三角形的一个顶点 $`r`$ 接一条长 $`\ell\ge1`$ 的路径，另外两个环点记作 $`a,b`$，路径末端记作 $`z`$。仅在 $`z`$ 需要 $`t\ge1`$ 颗。此时
 
 ```math
-\pi(G,t\mathbf1_z)=2^{\ell+1}t+1 .
-\tag{10}
+\pi(G,t\mathbf1_z)=2^{\ell+1}t+1 . \tag{10}
 ```
 
 全部最大失败摆法都只在 $`a,b`$ 放石子，两堆均是正奇数且和为 $`2^{\ell+1}t`$。由支撑定理，只须考察 $`r,a,b,z`$。记四处颗数为 $`p,A,B,l`$。失败须有 $`l<t`$。三角形能在 $`r`$ 聚集的最大数为 $`p+\lfloor A/2\rfloor+\lfloor B/2\rfloor`$：直接移动达到它，每种三角形移动都不会增加这个量。沿路径完成需求恰需在 $`r`$ 备足 $`2^\ell(t-l)`$ 颗，这也由 (1) 得到。因此失败总数至多为 $`2^{\ell+1}(t-l)+l-p\le2^{\ell+1}t`$，等号迫使 $`l=p=0`$ 且 $`A,B`$ 均奇。反过来这些奇数堆都失败。最小实例 $`\ell=t=1`$ 的阈值是 $`5`$，最大失败只有 $`(A,B)=(1,3),(3,1)`$。
@@ -163,18 +135,13 @@ B=p-D(v)+\sum_{u\sim v}\phi(z_u).
 还有一种求值方式可以反复用于同一张图上的不同需求。存在由图显式算出的正整数 $`H`$ 和非负整数表 $`\kappa_{u,d}`$，其中 $`u`$ 是顶点、$`0\le d(v)\le H`$，使任意非零需求均有
 
 ```math
-\boxed{\displaystyle
-\pi(G,D)=\max_{u\in V(G)}
-\left(\sum_{v\in V(G)}2^{d_G(u,v)}D(v)+\kappa_{u,D\wedge H}\right).
-}
-\tag{11}
+\boxed{\displaystyle \pi(G,D)=\max_{u\in V(G)} \left(\sum_{v\in V(G)}2^{d_G(u,v)}D(v)+\kappa_{u,D\wedge H}\right). } \tag{11}
 ```
 
 这里 $`(D\wedge H)(v)=\min\{D(v),H\}`$。为具体说明这些常数如何取，令 $`a=2^{\lfloor k/2\rfloor}`$，$`s=3a-3`$（偶环）或 $`s=4a-3`$（奇环），$`\ell`$ 为挂树的最大高度。可以取
 
 ```math
-P=2^\ell a\left(1+\left\lfloor\frac{3(a-1)s}{a}\right\rfloor\right),
-\qquad B_0=(|V(G)|-1)(P-1),\qquad H=B_0+1 .
+P=2^\ell a\left(1+\left\lfloor\frac{3(a-1)s}{a}\right\rfloor\right), \qquad B_0=(|V(G)|-1)(P-1),\qquad H=B_0+1 .
 ```
 
 对每个非零需求，至少有一个最大失败摆法在主堆之外各点均少于 $`P`$ 颗。为计算 $`\kappa_{u,d}`$，取所有 $`b(u)=0`$、其余各点 $`0\le b(v)<P`$ 的背景摆法，记 $`K_{u,b}(d)`$ 为在 $`u`$ 加堆使 $`b`$ 达到小需求 $`d`$ 所需的最少颗数。从零到 $`W_u(d)=\sum_v2^{d_G(u,v)}d(v)`$ 按 (4) 检查即可求得。则 $`\kappa_{u,d}`$ 是所有 $`K_{u,b}(d)>0`$ 项的 $`|b|+K_{u,b}(d)-W_u(d)`$ 的最大值。该值在 $`0`$ 与 $`B_0`$ 之间。
@@ -191,4 +158,4 @@ P=2^\ell a\left(1+\left\lfloor\frac{3(a-1)s}{a}\right\rfloor\right),
 
 ## 相关结果
 
-Adauto、Bardenova、Bidav 与 Hurlbert 给出树上任意需求的移石数和最大失败摆法。Herscovici、Hester 与 Hurlbert 的环上结果确定了给定需求总数时，在所有目标分布中取最坏情况所得的阈值。严格正需求在一般图上还有加权覆盖移石的堆叠公式。本文固定每个顶点的需求，保留零需求，并刻画全部最大失败初态。[树上目标移石](https://arxiv.org/abs/2504.10460) · [环上的 $`t`$-移石及其推广](https://arxiv.org/abs/0905.3949) · [加权覆盖移石](https://arxiv.org/abs/math/0410410)
+Adauto、Bardenova、Bidav 与 Hurlbert 给出树上任意需求的移石数和最大失败摆法。Herscovici、Hester 与 Hurlbert 的环上结果确定了给定需求总数时，在所有目标分布中取最坏情况所得的阈值。严格正需求在一般图上还有加权覆盖移石的堆叠公式。本文固定每个顶点的需求，保留零需求，并刻画全部最大失败初态。[树上目标移石](https://arxiv.org/abs/2504.10460) · [环上的 t-移石及其推广](https://arxiv.org/abs/0905.3949) · [加权覆盖移石](https://arxiv.org/abs/math/0410410)
