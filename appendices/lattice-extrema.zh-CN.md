@@ -70,14 +70,18 @@ t_j=[\ell_j\cdot r]_M,\qquad \mathcal B_r=\{b\in\mathcal B:b\equiv r\pmod m\},\q
 
 为这个余数类列出下列全部权重与阈值对
 
+**(1)**
+
 ```math
-\mathcal W(r)= \{(\ell_j,-1):1\le j\le p\} \ \cup\ \left\{\left(\sum_{j\in L}\ell_j,\ \sum_{j\in L}t_j\right): L\text{ 为包含关系极小的横截集}\right\}. \tag{1}
+\mathcal W(r)= \{(\ell_j,-1):1\le j\le p\} \ \cup\ \left\{\left(\sum_{j\in L}\ell_j,\ \sum_{j\in L}t_j\right): L\text{ 为包含关系极小的横截集}\right\}.
 ```
 
 **失败判据。** 对任意 $`C,D\in\mathbb Z_{\ge0}^{V}`$，$`C`$ 失败当且仅当存在 $`(w,h)\in\mathcal W([C-D]_M)`$ 满足
 
+**(2)**
+
 ```math
-w\cdot C\le w\cdot D+h. \tag{2}
+w\cdot C\le w\cdot D+h.
 ```
 
 **证明。** 先证 $`C`$ 成功当且仅当 $`C-D\in S`$。实际成功序列中，每次从 $`u`$ 到 $`v`$ 的移石贡献列 $`2e_u-e_v`$，最后超出需求的石子贡献单位列，故得到 $`C-D`$ 的半群表示。反过来，一份半群表示给出每条有向边要求的移石次数，并保证在这些次数全部执行后各点的代数余额都至少为 $`D(v)`$。若次数的有向支撑含有回路，就沿回路每边减去一次。回路上每点少收到一颗，同时少支出两颗，余额都增加一颗。反复消去回路后，按所得有向无环图的拓扑序逐点执行全部出边移石。每点在处理时已经收齐全部入边来石，原有与收到的石子足够支付出边并保留需求。这就构造了成功序列。移石次数判据见 Watson 的定理 1。[The Complexity of Pebbling and Cover Pebbling](https://arxiv.org/abs/math/0503511)
@@ -94,8 +98,10 @@ my=\sum_{u\to v}\frac{m}{\lambda(v)}J_{uv}(2e_u-e_v)\ \in S,\qquad ms=\frac{m}{\
 
 因此 $`mx=my+ms e_a\in S`$。现在可得
 
+**(3)**
+
 ```math
-z\in S \quad\Longleftrightarrow\quad \exists b\in\mathcal B\ \ z\equiv b\pmod m\quad\text{且}\quad z-b\in K. \tag{3}
+z\in S \quad\Longleftrightarrow\quad \exists b\in\mathcal B\ \ z\equiv b\pmod m\quad\text{且}\quad z-b\in K.
 ```
 
 正向只需将 $`z`$ 的半群表示中所有系数模 $`m`$ 取余得到 $`b`$。反向可写 $`z-b=my`$，其中 $`y\in K\cap\mathbb Z^V`$，于是 $`z=b+my\in S`$。
@@ -120,20 +126,26 @@ K_0=\left\lfloor\frac{w\cdot D+h-w\cdot s}{M}\right\rfloor, \qquad \mu=\min_{v\i
 
 丢弃 $`K_0<0`$ 的项。其余各项有 $`\mu\ge1`$，令
 
+**(4)**
+
 ```math
-q=\left\lfloor K_0/\mu\right\rfloor,\qquad R=K_0-\mu q,\qquad T=|s|+Mq . \tag{4}
+q=\left\lfloor K_0/\mu\right\rfloor,\qquad R=K_0-\mu q,\qquad T=|s|+Mq .
 ```
 
 **定理。** 所求最小保证总数为
 
+**(5)**
+
 ```math
-\boxed{\displaystyle \pi(G,D)=1+\max_{s,(w,h):\,K_0\ge0} T.} \tag{5}
+\boxed{\displaystyle \pi(G,D)=1+\max_{s,(w,h):\,K_0\ge0} T.}
 ```
 
 每一个最大失败摆法都由下述步骤得到。任选一个取得式 (5) 中最大值的项，取满足
 
+**(6)**
+
 ```math
-y\in\mathbb Z_{\ge0}^{V},\qquad \sum_v y(v)=q,\qquad \sum_v\bigl(w(v)-\mu\bigr)y(v)\le R , \tag{6}
+y\in\mathbb Z_{\ge0}^{V},\qquad \sum_v y(v)=q,\qquad \sum_v\bigl(w(v)-\mu\bigr)y(v)\le R ,
 ```
 
 的任意向量，并置 $`C=s+My`$。所有这样得到的 $`C`$ 都是最大失败摆法。不同项可以给出同一个摆法。
@@ -174,8 +186,10 @@ M_k=m_k\left(1+ \left\lfloor\frac{3(m_k-1)L_k}{m_k}\right\rfloor\right).
 
 固定 $`\sigma`$，对 $`v\in T_i`$ 令 $`\omega_\sigma(v,i)`$ 为从 $`v`$ 到根 $`i`$ 各边因子的乘积，选倍增的边取因子 $`2`$，选向下取整除以 2 的边取因子 $`1/2`$。空路的乘积为 1。把初态唯一写成 $`C=s+Py`$，其中 $`0\le s(v)<P`$ 且 $`y\ge0`$ 为整数向量。则
 
+**(7)**
+
 ```math
-H_i^\sigma(C)=H_i^\sigma(s)+ \sum_{v\in T_i}P\,\omega_\sigma(v,i)y(v). \tag{7}
+H_i^\sigma(C)=H_i^\sigma(s)+ \sum_{v\in T_i}P\,\omega_\sigma(v,i)y(v).
 ```
 
 证明可在每个中间顶点将路径乘积截到这个顶点，再自下向上归纳。深度为 $`b`$ 的顶点与其任何后代之间最多隔 $`h_*-b`$ 条边，因此其后代的每个系数都是 $`M_k2^b`$ 的整数倍。每个传给父点的增量都是偶数，故应用 $`x\mapsto\lfloor x/2\rfloor`$ 时增量恰好减半，包括 $`x<0`$ 的情形。各根的增量都被 $`M_k`$ 整除。
@@ -188,8 +202,10 @@ A_v=P\,w_i\,\omega_\sigma(v,i)\ \ (v\in T_i),\qquad U=\beta-w\cdot H^\sigma(s),\
 
 由式 (7) 可知，失败等价于至少一个选择满足 $`\sum_v A_vy(v)\le U`$。各 $`A_v`$ 都是正整数。保留 $`U\ge0`$ 的项，设 $`j=\lfloor U/\nu\rfloor`$。对于非零需求有
 
+**(8)**
+
 ```math
-\pi(G,D)=1+\max_{s,\sigma,(w,\beta)}(|s|+Pj). \tag{8}
+\pi(G,D)=1+\max_{s,\sigma,(w,\beta)}(|s|+Pj).
 ```
 
 选取所有取最大值的项，再对每项取遍满足 $`\sum_v y(v)=j`$ 和 $`\sum_v(A_v-\nu)y(v)\le U-\nu j`$ 的非负整数向量，所得 $`C=s+Py`$ 恰为全部最大失败摆法。这直接应用第 4 节的单个预算不等式取等证明。把全部 $`j`$ 个单位放在同一个最小权重顶点，便得到一个最大失败摆法，其中至多一处有 $`P`$ 颗或更多石子。这个门槛 $`P=M_k2^{h_*}`$ 对所有环长和最大挂树高度相同的单环图都有效。
@@ -208,8 +224,10 @@ B_*=(n-1)(P-1),\qquad H=B_*+1,\qquad (D\wedge H)(v)=\min\{D(v),H\}.
 
 **引理。** 对任意上述 $`u,B,D`$，有
 
+**(9)**
+
 ```math
-\begin{aligned} \delta_{u,B}(D) &=\max_{\substack{0\le E\le D\\ |E|\le |B|}} \bigl(S_u(E)-T_u(B;E)\bigr),\\ T_u(B;D)&=S_u(D)-\delta_{u,B}(D). \end{aligned} \tag{9}
+\begin{aligned} \delta_{u,B}(D) &=\max_{\substack{0\le E\le D\\ |E|\le |B|}} \bigl(S_u(E)-T_u(B;E)\bigr),\\ T_u(B;D)&=S_u(D)-\delta_{u,B}(D). \end{aligned}
 ```
 
 **证明。** 对任意候选 $`E`$，用 $`B`$ 与 $`T_u(B;E)`$ 颗源石满足 $`E`$，另留 $`S_u(D-E)`$ 颗源石独立供应 $`D-E`$。这给出式 (9) 第二行的上界。
@@ -220,24 +238,30 @@ B_*=(n-1)(P-1),\qquad H=B_*+1,\qquad (D\wedge H)(v)=\min\{D(v),H\}.
 
 对于非零 $`d\in\{0,\ldots,H\}^{V}`$，定义
 
+**(10)**
+
 ```math
-c_{u,d}= \max_{\substack{B(u)=0,\ 0\le B(v)\lt P\\ B\text{ 单独不能满足 }d}} \bigl(|B|-\delta_{u,B}(d)\bigr). \tag{10}
+c_{u,d}= \max_{\substack{B(u)=0,\ 0\le B(v)\lt P\\ B\text{ 单独不能满足 }d}} \bigl(|B|-\delta_{u,B}(d)\bigr).
 ```
 
 候选总是存在，因为 $`B=0`$ 满足限制，并给出值 0。由 $`\delta_{u,B}(d)\ge0`$（取 $`E=0`$），有 $`0\le c_{u,d}\le B_*`$。式 (9)、(10) 的预计算只涉及给定图上的有限个小需求和初态，无需事先知道任何保证总数。
 
 **截断需求公式。** 对每个 $`D\ne0`$，有
 
+**(11)**
+
 ```math
-\boxed{\displaystyle \pi(G,D)=\max_{u\in V} \left\{\sum_{v\in V}2^{\mathrm{dist}(u,v)}D(v)+c_{u,D\wedge H}\right\}.} \tag{11}
+\boxed{\displaystyle \pi(G,D)=\max_{u\in V} \left\{\sum_{v\in V}2^{\mathrm{dist}(u,v)}D(v)+c_{u,D\wedge H}\right\}.}
 ```
 
 **证明。** 固定 $`u,B`$ 且 $`B`$ 单独不能满足 $`D`$。在 $`B+t e_u`$ 这一族中，最大失败总数为 $`|B|+T_u(B;D)-1`$。至少一个全局最大失败摆法属于某个这样的族，这是 $`P`$ 的选取性质。将式 (9) 代入，再对 $`B,u`$ 取最大并加 1，即得式 (11)。∎
 
 **沿需求射线的统一稳定界。** 固定任意 $`D_0\ne0`$，记 $`d_\infty=H\mathbf1_{\{D_0>0\}}`$，$`A=\max_u S_u(D_0)`$。对每个整数 $`t>B_*`$ 都有
 
+**(12)**
+
 ```math
-\pi(G,tD_0)=tA+\max_{\{u:S_u(D_0)=A\}}c_{u,d_\infty}. \tag{12}
+\pi(G,tD_0)=tA+\max_{\{u:S_u(D_0)=A\}}c_{u,d_\infty}.
 ```
 
 此时截断后 $`tD_0\wedge H=d_\infty`$。若一个顶点的斜率 $`S_u(D_0)<A`$，则因斜率为整数，它至多为 $`A-1`$，对应项至多为 $`t(A-1)+B_*<tA`$。斜率为 $`A`$ 的顶点中取最大修正量就得到式 (12)。单顶点目标下的最终线性由 Hoffmann、Matoušek、Okamoto 与 Zumstein 在 2011 年证明，涵盖带整数边权的移石。这里的式 (12) 针对通常的二取一移石，适用于任意给定的同时需求向量，界 $`B_*`$ 对固定图上的所有非零需求方向通用。[The t-Pebbling Number is Eventually Linear in t](https://doi.org/10.37236/640)
